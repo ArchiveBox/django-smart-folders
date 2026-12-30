@@ -69,7 +69,12 @@ def _preview_page(base, matches, ordering, size, after=None, shown=()):
 
 
 class SmartFolderAdminMixin:
-    """Add the rule schema and read-only preview to the folder admin."""
+    """Add this mixin to your folder admin to expose the `rules/` endpoint. Register the record model in the same admin site.
+
+    The editor uses GET to read field choices and POST to preview a draft against records the user may
+    see. It returns up to six matches without saving the draft. Pass the returned `next` token as
+    `after` to continue.
+    """
 
     related_choices: ClassVar = {}
     preview_fields = ()
@@ -95,9 +100,11 @@ class SmartFolderAdminMixin:
         return {}
 
     def preview_queryset(self, request, record_admin, using):
+        # Choose records the current user may preview. By default, the record admin supplies its filtered queryset.
         return record_admin.get_queryset(request).using(using)
 
     def preview_row(self, obj):
+        # Return the preview data for one record. Override this method to add fields beyond its ID and display name.
         return {"id": obj.pk, "name": str(obj)}
 
     def _rule_related_admin(self, request, model_label):

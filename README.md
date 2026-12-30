@@ -89,3 +89,40 @@ flowchart LR
 ![The rule editor and matching books at phone width](docs/images/mobile.png)
 
 [Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · [django-rule-query](https://github.com/ArchiveBox/django-rule-query) · [django-record-picker](https://github.com/ArchiveBox/django-record-picker) · [django-queryset-pagination](https://github.com/ArchiveBox/django-queryset-pagination) · [django-search-query-language](https://github.com/ArchiveBox/django-search-query-language)
+
+## API Reference
+
+[`SmartFolderAdminMixin`](#smartfolderadminmixin) · [`SmartFolderMixin`](#smartfoldermixin) · [`RuleQuery`](#rulequery)
+
+### `SmartFolderAdminMixin`
+
+[`from django_smart_folders.admin import SmartFolderAdminMixin`](django_smart_folders/admin.py#L71)
+
+Add this mixin to your folder admin to expose the `rules/` endpoint. Register the record model in the same admin site.
+
+The editor uses GET to read field choices and POST to preview a draft against records the user may
+see. It returns up to six matches without saving the draft. Pass the returned `next` token as
+`after` to continue.
+
+### `SmartFolderMixin`
+
+[`from django_smart_folders.models import SmartFolderMixin`](django_smart_folders/models.py#L26)
+
+Add this mixin to a folder model with a nullable `rules` JSON field and a `parent` relation with
+`related_name="children"`. Set `rule_query` to the dotted path of your [`RuleQuery`](#rulequery) subclass.
+
+Your form saves filters in `rules`. Django checks the folder tree and references during model
+validation. Call `full_clean()` before saving outside a form. A folder with `rules=None` uses direct
+record assignments.
+
+### `RuleQuery`
+
+[`from django_smart_folders.models import RuleQuery`](django_smart_folders/models.py#L71)
+
+Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose searchable fields.
+
+Create an instance when a user opens a folder. Pass `folder(folder_id)` to `filter()` and unpack
+`ordering(folder)` into `order_by()`. The instance caches conditions for referenced folders, so
+create a fresh one after editing rules.
+
+`RuleQuery(folders=None, *, validate=False, freeze_limits=False, scope=None)`
