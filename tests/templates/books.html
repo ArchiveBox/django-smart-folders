@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="{% static 'django_rule_query/rules.css' %}">
   <script src="{% static 'django_rule_query/rules.js' %}"></script>
+  <script src="{% static 'django_smart_folders/preview.js' %}"></script>
   <style>
     body { margin: 0; font: 15px system-ui, sans-serif; color: #192f2b; }
     main { padding: 24px; max-width: 740px; }
@@ -28,7 +29,7 @@
   <h1>Book catalog</h1>
   <nav>{% for item in folders %}<a href="{% url 'books' item.pk %}" {% if item.pk == folder.pk %}aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}</nav>
   <h2>Smart folder rules</h2>
-  <form method="post">
+  <form method="post" data-rules-url="{% url 'admin:catalog_folder_rules' %}">
     {% csrf_token %}
     <input type="hidden" name="folder_id" value="{{ folder.pk }}">
     {{ form.rules.as_hidden }}{{ form.errors }}
@@ -42,7 +43,7 @@
 <script>
 (async () => {
   const form = document.querySelector('form');
-  const endpoint = "{% url 'admin:catalog_folder_rules' %}";
+  const endpoint = form.dataset.rulesUrl;
   const schema = await (await fetch(endpoint + '?folder_id={{ folder.pk }}')).json();
   const rules = window.RuleQuery(document.getElementById('editor'), schema, {
     value: schema.rules,
@@ -50,14 +51,10 @@
     onChange() { form.elements.rules.value = JSON.stringify(rules.value); },
   });
   rules.render();
-  document.getElementById('preview').onclick = async () => {
-    const data = await (await fetch(endpoint, {method:'POST', body:new FormData(form)})).json();
-    document.getElementById('heading').textContent = data.error || 'Preview';
-    document.querySelector('ul').replaceChildren(...(data.results || []).map(row => {
-      const item = document.createElement('li');
-      item.textContent = row.name;
-      return item;
-    }));
+  const preview = window.SmartFolderPreview(form, document.querySelector('ul'), rules);
+  document.getElementById('preview').onclick = () => {
+    document.getElementById('heading').textContent = 'Preview';
+    preview();
   };
 })();
 </script>
