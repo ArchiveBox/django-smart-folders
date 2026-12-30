@@ -1,0 +1,61 @@
+tests/catalog/models.py
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 3,6-7,20,22-24,34-65
+  s_4d5480e7cb9b7a::t_b599d5aea8d4e7 1,5,8-19,21,25-33
+  s_4d5480e7cb9b7a::t_7df33ffb982e82 2,4
+django_smart_folders/admin.py
+  s_4d5480e7cb9b7a::t_51d01a1e0c4113 179-183
+  s_4d5480e7cb9b7a::t_ca6d3f73342280 1-73,75-178,184-279
+  s_4d5480e7cb9b7a::t_d71e6dd925642d 74
+.gitignore
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 1-7
+django_smart_folders/models.py
+  s_4d5480e7cb9b7a::t_e636fc8778d792 2,4-8,10-65,68-72,74-80,90-148,150-254,256-257,290-326
+  s_4d5480e7cb9b7a::t_acdeae7bf4b144 67,149,258,260-264,266-289
+  s_4d5480e7cb9b7a::t_448b16fa5a5c99 259
+  s_4d5480e7cb9b7a::t_7a1eab8e57e04b 81-89
+  s_4d5480e7cb9b7a::t_726aa51e5df931 3,66,73,255,265
+  s_4d5480e7cb9b7a::t_055ce23fa45666 1,9
+tests/test_smart_folders.py
+  s_4d5480e7cb9b7a::t_8cfcea4d0d28bb 124-126
+  s_4d5480e7cb9b7a::t_8d84adc014c29f 31-33,45-47,55,68,81-84,108-109,114,121
+  s_4d5480e7cb9b7a::t_fa6fc529766d29 1-30,34-44,48-54,56-67,69-80,85-107,110-113,115-120,122-123
+pyproject.toml
+  s_4d5480e7cb9b7a::t_f0d23aa8da63c5 2,4,12-14,18
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 1,3,5-10,15-17,19-35
+  s_4d5480e7cb9b7a::t_51297458495da4 11
+README.md
+  s_4d5480e7cb9b7a::t_f0d23aa8da63c5 1
+  s_4d5480e7cb9b7a::t_90e72e9c5a96f3 2-91
+LICENSE
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 1-21
+tests/templates/books.html
+  s_4d5480e7cb9b7a::t_b599d5aea8d4e7 1-65
+tests/urls.py
+  s_4d5480e7cb9b7a::t_b599d5aea8d4e7 2-37
+  s_4d5480e7cb9b7a::t_2f90009e8b9833 1
+.github/workflows/tests.yml
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 1-22,24-49,51-57
+  s_4d5480e7cb9b7a::t_f0d23aa8da63c5 23,50
+tests/settings.py
+  s_4d5480e7cb9b7a::t_ec0fe08f2429ec 1-12,17-18,21,34-35
+  s_4d5480e7cb9b7a::t_f0d23aa8da63c5 13-16,19-20,36-37,42
+  s_4d5480e7cb9b7a::t_8d84adc014c29f 22-33,38-41
+uv.lock
+  s_4d5480e7cb9b7a::t_786d12c5ded87a 1-443
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2172904034614a21f230c0088607c79210b0730d",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
