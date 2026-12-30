@@ -88,7 +88,7 @@ flowchart LR
 
 ![The rule editor and matching books at phone width](docs/images/mobile.png)
 
-[Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · [django-rule-query](https://github.com/ArchiveBox/django-rule-query) · [django-record-picker](https://github.com/ArchiveBox/django-record-picker) · [django-queryset-pagination](https://github.com/ArchiveBox/django-queryset-pagination) · [django-search-query-language](https://github.com/ArchiveBox/django-search-query-language)
+[Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · [django-rules-engine](https://github.com/ArchiveBox/django-rules-engine) · [django-record-picker](https://github.com/ArchiveBox/django-record-picker) · [django-abx-search](https://github.com/ArchiveBox/django-abx-search)
 
 ## API Reference
 

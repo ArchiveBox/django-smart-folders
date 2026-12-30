@@ -59,17 +59,17 @@ wheels = [
 ]
 
 [[package]]
-name = "django-queryset-pagination"
+name = "django-abx-search"
 version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://github.com/ArchiveBox/django-abx-search/archive/5a6cef1b5844837fda698c2411a9c690531b0f29.tar.gz" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/9b/90/c6f46e298642d1c57185318a78d21853473fee6b268efbc2242ae80e640b/django_queryset_pagination-0.1.0.tar.gz", hash = "sha256:f3666665ad3952fb4b2ac692e3626ba43dcfad6fa08944fa0f4c2c33604617ba", size = 18566, upload-time = "2026-12-30T10:40:09.53Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/a5/77706be7dbb293d33061c343831f0e7d9b162a102afa892bd4dbe763a619/django_queryset_pagination-0.1.0-py3-none-any.whl", hash = "sha256:989b5112eaf9c7836a9213c2d217de329ad72a5feaeec3627ea1c7366492876f", size = 23348, upload-time = "2026-12-30T10:40:08.433Z" },
-]
+sdist = { hash = "sha256:2e68b6de28af11b19005fa54ccecfb0542036cc3d80c3423c9f927184591d406" }
+
+[package.metadata]
+requires-dist = [{ name = "django", specifier = ">=5.2" }]
 
 [[package]]
 name = "django-record-picker"
@@ -85,30 +85,17 @@ wheels = [
 ]
 
 [[package]]
-name = "django-rule-query"
+name = "django-rules-engine"
 version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://github.com/ArchiveBox/django-rules-engine/archive/89f8b89280bfed8b91011e0f8ba5bea4437c1187.tar.gz" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/d2/55/2e25a6f9a1444d7930e6fdd14a3341da7cecea4c871d83be6561d5a545f2/django_rule_query-0.1.0.tar.gz", hash = "sha256:b23a11c6ed4fe7c75f8e0c61221df297bd36dcafaac6dac770da41b7403a73be", size = 11805, upload-time = "2026-12-30T10:40:36.311Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/3a/4c/b9d8b578fd96e145c09763ad78e5fd0cbb2ab71975e9b932db97cbcc7c9a/django_rule_query-0.1.0-py3-none-any.whl", hash = "sha256:a402edfa6f1be71644d0ec488da6c5e770013a5e2adefce6be44f341aee96b3e", size = 13815, upload-time = "2026-12-30T10:40:35.58Z" },
-]
+sdist = { hash = "sha256:2e99dde2b9d5b0c23e1aa9ce982b9dbe2d5713b8a7028fe1b4fc9a1fad7036e7" }
 
-[[package]]
-name = "django-search-query-language"
-version = "0.1.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/84/c1/76fa55fb1c4271c938ef8b57ca8ae77f23ceaf6dec098a7a783c779eae81/django_search_query_language-0.1.0.tar.gz", hash = "sha256:a24fd850edc06096810b0c58fc8a20c62064ce8f4aca11a5968fcae54d883b59", size = 7388, upload-time = "2026-12-30T10:40:39.298Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/da/02/82b530f84d01fed677550967685dbf2116ab51d69f0aade0829e0bbf5f2b/django_search_query_language-0.1.0-py3-none-any.whl", hash = "sha256:25aa25b93cbd62b316146bc3e7c06e9cf1cc3b07f68cd29f541b88f0def4aeb4", size = 8599, upload-time = "2026-12-30T10:40:38.48Z" },
-]
+[package.metadata]
+requires-dist = [{ name = "django", specifier = ">=5.2" }]
 
 [[package]]
 name = "django-smart-folders"
@@ -117,10 +104,9 @@ source = { editable = "." }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "django-queryset-pagination" },
+    { name = "django-abx-search" },
     { name = "django-record-picker" },
-    { name = "django-rule-query" },
-    { name = "django-search-query-language" },
+    { name = "django-rules-engine" },
 ]
 
 [package.dev-dependencies]
@@ -135,10 +121,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
-    { name = "django-queryset-pagination", specifier = ">=0.1.0" },
+    { name = "django-abx-search", url = "https://github.com/ArchiveBox/django-abx-search/archive/5a6cef1b5844837fda698c2411a9c690531b0f29.tar.gz" },
     { name = "django-record-picker", specifier = ">=0.1.0" },
-    { name = "django-rule-query", specifier = ">=0.1.0" },
-    { name = "django-search-query-language", specifier = ">=0.1.0" },
+    { name = "django-rules-engine", url = "https://github.com/ArchiveBox/django-rules-engine/archive/89f8b89280bfed8b91011e0f8ba5bea4437c1187.tar.gz" },
 ]
 
 [package.metadata.requires-dev]

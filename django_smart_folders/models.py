@@ -2,25 +2,25 @@ from collections.abc import Iterable
 from functools import cached_property, lru_cache
 from typing import ClassVar
 
-import django_rule_query
+import django_rules_engine
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import F, Q, Value
 from django.db.models.functions import MD5, Cast, Concat
 from django.utils.module_loading import import_string
+from django_abx_search.language import literal_pattern
 from django_record_picker.models import TreeMixin
-from django_search_query_language import literal_pattern
 
 CHILDREN_RULES = {"field": "folder", "lookup": "in_children", "value": "self"}
 OPERATORS = {
-    **django_rule_query.OPERATORS,
+    **django_rules_engine.OPERATORS,
     "in_folder": "is in folder",
     "not_in_folder": "is not in folder",
     "in_children": "is in children of",
 }
 
 
-NEGATIVE_LOOKUPS = {**django_rule_query.NEGATIVE_LOOKUPS, "not_in_folder": "in_folder"}
+NEGATIVE_LOOKUPS = {**django_rules_engine.NEGATIVE_LOOKUPS, "not_in_folder": "in_folder"}
 
 
 class SmartFolderMixin(TreeMixin):
@@ -68,7 +68,7 @@ class SmartFolderMixin(TreeMixin):
         )
 
 
-class RuleQuery(django_rule_query.RuleQuery):
+class RuleQuery(django_rules_engine.RuleQuery):
     """Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose searchable fields.
 
     Create an instance when a user opens a folder. Pass `folder(folder_id)` to `filter()` and unpack
@@ -84,7 +84,7 @@ class RuleQuery(django_rule_query.RuleQuery):
     @classmethod
     @lru_cache
     def model_fields(cls):
-        return django_rule_query.model_fields(cls.model, cls.field_names, **cls.field_options)
+        return django_rules_engine.model_fields(cls.model, cls.field_names, **cls.field_options)
 
     @classmethod
     @lru_cache
@@ -101,7 +101,11 @@ class RuleQuery(django_rule_query.RuleQuery):
                 "choices": [],
                 "units": [],
             },
-            *(django_rule_query.field_spec(cls.model, name, field) for name, (field, _) in cls.model_fields().items() if name != "folder"),
+            *(
+                django_rules_engine.field_spec(cls.model, name, field)
+                for name, (field, _) in cls.model_fields().items()
+                if name != "folder"
+            ),
         ]
 
     @staticmethod
@@ -190,7 +194,7 @@ class RuleQuery(django_rule_query.RuleQuery):
             # playlist again before applying the user's filters and sort.
             return Q(pk__in=matches.values("pk")[:limit])
         if limit <= 1000:
-            from django_queryset_pagination.paginators import queryset_page
+            from django_abx_search.pagination.paginators import queryset_page
 
             # Reuse the bounded order-index probe for small playlists, avoiding
             # a full sort of a large folder before applying its limit.

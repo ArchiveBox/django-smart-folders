@@ -12,7 +12,7 @@ from django.http import HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import path
 from django.utils.module_loading import import_string
-from django_queryset_pagination.db import preview_query_budget, preview_timed_out
+from django_abx_search.pagination.db import preview_query_budget, preview_timed_out
 
 from .models import OPERATORS
 

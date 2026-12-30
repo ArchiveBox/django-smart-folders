@@ -12,7 +12,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "django.contrib.messages",
     "django.contrib.admin",
-    "django_rule_query",
+    "django_rules_engine",
     "django_smart_folders",
 ]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
