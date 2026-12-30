@@ -1,0 +1,65 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <title>{{ folder }} · Books</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'django_rule_query/rules.css' %}">
+  <script src="{% static 'django_rule_query/rules.js' %}"></script>
+  <style>
+    body { margin: 0; font: 15px system-ui, sans-serif; color: #192f2b; }
+    main { padding: 24px; max-width: 740px; }
+    h1 { font-size: 24px; margin: 0 0 16px; }
+    nav { display: flex; gap: .55rem; flex-wrap:wrap; }
+    a { color: #146646; padding: .45rem .75rem; border-radius: 6px; text-decoration: none; background:#eef4ee; }
+    a[aria-current] { background:#146646; color: white; }
+    h2 { font-size: 18px; margin: 1.2rem 0 .45rem; }
+    button { font: inherit; cursor: pointer; }
+    .rule-query > button { border: 0; padding: 6px 8px; color: #405868; border-radius: 4px; font-size: 13px; }
+    form { border-bottom: 1px solid #c8d8d2; }
+    form > button { margin: 14px 4px 14px 0; padding: 8px 14px; color: #146646; background: #eef4ee; border: 0; border-radius: 6px; }
+    button[type=submit] { background:#146646; color:white; }
+    ul { list-style:none; padding:0; margin:0; }
+    li { padding: .55rem 0; border-bottom: 1px solid #e2ebe7; }
+    @media(max-width:480px) { main { padding: 16px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Book catalog</h1>
+  <nav>{% for item in folders %}<a href="{% url 'books' item.pk %}" {% if item.pk == folder.pk %}aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}</nav>
+  <h2>Smart folder rules</h2>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="folder_id" value="{{ folder.pk }}">
+    {{ form.rules.as_hidden }}{{ form.errors }}
+    <div id="editor"></div>
+    <button type="button" id="preview">Preview</button>
+    <button type="submit">Save folder</button>
+  </form>
+  <h2 id="heading">{{ folder.name }}</h2>
+  <ul>{% for book in matches %}<li>{{ book.title }}</li>{% endfor %}</ul>
+</main>
+<script>
+(async () => {
+  const form = document.querySelector('form');
+  const endpoint = "{% url 'admin:catalog_folder_rules' %}";
+  const schema = await (await fetch(endpoint + '?folder_id={{ folder.pk }}')).json();
+  const rules = window.RuleQuery(document.getElementById('editor'), schema, {
+    value: schema.rules,
+    defaultRule: {field: 'author', lookup: 'exact', value: ''},
+    onChange() { form.elements.rules.value = JSON.stringify(rules.value); },
+  });
+  rules.render();
+  document.getElementById('preview').onclick = async () => {
+    const data = await (await fetch(endpoint, {method:'POST', body:new FormData(form)})).json();
+    document.getElementById('heading').textContent = data.error || 'Preview';
+    document.querySelector('ul').replaceChildren(...(data.results || []).map(row => {
+      const item = document.createElement('li');
+      item.textContent = row.name;
+      return item;
+    }));
+  };
+})();
+</script>
+</body>
+</html>
