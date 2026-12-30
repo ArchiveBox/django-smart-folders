@@ -8,10 +8,10 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = [
     "django>=5.2",
-    "django-queryset-pagination @ https://github.com/ArchiveBox/django-queryset-pagination/archive/64cb52ee9e748fa7583aec55d61e47ebb32e0b00.tar.gz",
-    "django-record-picker @ https://github.com/ArchiveBox/django-record-picker/archive/ef595a107b94b23616a975dc2a0eb9339765cfcb.tar.gz",
-    "django-rule-query @ https://github.com/ArchiveBox/django-rule-query/archive/f1c42129a3375a83c4c7a197a4a4c88f12fbf243.tar.gz",
-    "django-search-query-language @ https://github.com/ArchiveBox/django-search-query-language/archive/70ba11766bf5fb456a7597e41d84c3c42dcd1bab.tar.gz",
+    "django-queryset-pagination>=0.1.0",
+    "django-record-picker>=0.1.0",
+    "django-rule-query>=0.1.0",
+    "django-search-query-language>=0.1.0",
 ]
 
 [project.urls]
