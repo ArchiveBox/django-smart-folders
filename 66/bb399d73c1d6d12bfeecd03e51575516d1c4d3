@@ -1,0 +1,31 @@
+django_smart_folders/static/django_smart_folders/preview.js
+  s_a9d247a683214d::t_c0a36da5c4d8d2 1-65
+tests/templates/books.html
+  s_a9d247a683214d::t_4b087a44131979 8,32,46,54-57
+tests/test_smart_folders.py
+  s_4d5480e7cb9b7a::t_e7d7e53de5cde2 113-123
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "66bb399d73c1d6d12bfeecd03e51575516d1c4d3",
+  "prompts": {},
+  "sessions": {
+    "s_4d5480e7cb9b7a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c5b7-d087-7771-acaf-9a46e7b66d73",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    },
+    "s_a9d247a683214d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2c6a0-195e-7dc2-bcb9-22a8dfb4db82",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
