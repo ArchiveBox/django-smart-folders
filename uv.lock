@@ -61,15 +61,15 @@ wheels = [
 [[package]]
 name = "django-abx-search"
 version = "0.1.0"
-source = { url = "https://github.com/ArchiveBox/django-abx-search/archive/b94b756ec83d25cd04033dd06282335f25c68fab.tar.gz" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { hash = "sha256:370060b3444f25a0188bf847c1f0ef9b94d1b8e9869855c866d5a177ad1d5a99" }
-
-[package.metadata]
-requires-dist = [{ name = "django", specifier = ">=5.2" }]
+sdist = { url = "https://files.pythonhosted.org/packages/20/ed/afb976c28e23c9f42526de4acfdea9ae700dd08559641911505180de5476/django_abx_search-0.1.0.tar.gz", hash = "sha256:cefe763ef030b4121be53289f720b35fd32d47acce4f249f385014c3530d7e9b", size = 88883, upload-time = "2026-12-31T12:56:29.31Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/86/5e/d8732621958542c0aa92f648c9f721ff871decc628c6b86ad16f467b6f35/django_abx_search-0.1.0-py3-none-any.whl", hash = "sha256:67ac7bcd31863dffbfe0e595da9904e7824acb7015193607f2413adff116e7df", size = 109194, upload-time = "2026-12-31T12:56:28.368Z" },
+]
 
 [[package]]
 name = "django-record-picker"
@@ -87,15 +87,15 @@ wheels = [
 [[package]]
 name = "django-rules-engine"
 version = "0.1.0"
-source = { url = "https://github.com/ArchiveBox/django-rules-engine/archive/89f8b89280bfed8b91011e0f8ba5bea4437c1187.tar.gz" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django", version = "5.2.20", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "django", version = "6.1.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { hash = "sha256:2e99dde2b9d5b0c23e1aa9ce982b9dbe2d5713b8a7028fe1b4fc9a1fad7036e7" }
-
-[package.metadata]
-requires-dist = [{ name = "django", specifier = ">=5.2" }]
+sdist = { url = "https://files.pythonhosted.org/packages/22/32/751e884aacfaee77f33b0618ab12f361dc0423ee70a3a70a9a51b352c38c/django_rules_engine-0.1.0.tar.gz", hash = "sha256:836699e3534c4b1aa0c5e5fc700a6b58ff1b96449fd134588a6a6c5cea04f284", size = 12729, upload-time = "2026-12-31T12:56:53.44Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ed/79/f212b4cd0b8980fbbd6b96048932dd48d5f375126f8bc4cc9c8a09fb9187/django_rules_engine-0.1.0-py3-none-any.whl", hash = "sha256:db3fd7dd7401504e4ec6cb323b954c2d08c8aa0071b869ba04806dcba88ec2b0", size = 15273, upload-time = "2026-12-31T12:56:52.598Z" },
+]
 
 [[package]]
 name = "django-smart-folders"
@@ -121,9 +121,9 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", specifier = ">=5.2" },
-    { name = "django-abx-search", url = "https://github.com/ArchiveBox/django-abx-search/archive/b94b756ec83d25cd04033dd06282335f25c68fab.tar.gz" },
+    { name = "django-abx-search", specifier = ">=0.1.0" },
     { name = "django-record-picker", specifier = ">=0.1.0" },
-    { name = "django-rules-engine", url = "https://github.com/ArchiveBox/django-rules-engine/archive/89f8b89280bfed8b91011e0f8ba5bea4437c1187.tar.gz" },
+    { name = "django-rules-engine", specifier = ">=0.1.0" },
 ]
 
 [package.metadata.requires-dev]
