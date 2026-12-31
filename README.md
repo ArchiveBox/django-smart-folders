@@ -32,6 +32,7 @@
    from django.db import models
    from django_smart_folders.models import RuleQuery, SmartFolderMixin
 
+
    class Folder(SmartFolderMixin, models.Model):
        rule_query = "catalog.models.BookQuery"
        id = models.UUIDField(primary_key=True, default=uuid4, editable=False)
@@ -40,6 +41,7 @@
        position = models.PositiveIntegerField(default=0)
        rules = models.JSONField(null=True, blank=True)
 
+
    class Book(models.Model):
        folder = models.ForeignKey(Folder, null=True, blank=True, on_delete=models.SET_NULL)
        title = models.CharField(max_length=200)
@@ -47,6 +49,7 @@
 
        def __str__(self):
            return self.title
+
 
    class BookQuery(RuleQuery):
        model = Book
@@ -79,9 +82,11 @@
    from django_smart_folders.admin import SmartFolderAdminMixin
    from .models import Book, Folder
 
+
    @admin.register(Folder)
    class FolderAdmin(SmartFolderAdminMixin, admin.ModelAdmin):
        pass
+
 
    admin.site.register(Book)
    ```
