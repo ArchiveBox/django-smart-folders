@@ -6,7 +6,7 @@
 
 📂 A smart folder saves a filter. When someone opens it, Django finds the records that match now. Parent folders can combine their children, and editors can preview a rule before saving it.
 
-![A saved author rule selects four books in the catalog](docs/images/books.png)
+![A saved author rule selects four books in the catalog](https://raw.githubusercontent.com/ArchiveBox/django-smart-folders/main/docs/images/books.png)
 
 1. **Install**
 
@@ -14,7 +14,7 @@
    uv add git+https://github.com/ArchiveBox/django-smart-folders.git
    ```
 
-2. **`catalog/models.py` · [Complete example](tests/catalog/models.py)**
+2. **`catalog/models.py` · [Complete example](https://github.com/ArchiveBox/django-smart-folders/blob/main/tests/catalog/models.py)**
 
    ```python
    from django.db import models
@@ -59,7 +59,7 @@
    books = Book.objects.filter(BookQuery().folder(folder.pk)).order_by(*BookQuery.ordering(folder))
    ```
 
-4. **`catalog/admin.py` · [Editor and preview](tests/templates/books.html)**
+4. **`catalog/admin.py` · [Editor and preview](https://github.com/ArchiveBox/django-smart-folders/blob/main/tests/templates/books.html)**
 
    ```python
    from django.contrib import admin
@@ -79,14 +79,14 @@
 - **Membership** · `rules=None` uses the stored folder assignment. `CHILDREN_RULES` combines child folders.
 - **Ordering** · `sort` chooses a field, `-` reverses it and `limit` caps membership.
 
-![Previewing a title filter before saving the changes](docs/images/preview.png)
+![Previewing a title filter before saving the changes](https://raw.githubusercontent.com/ArchiveBox/django-smart-folders/main/docs/images/preview.png)
 
 ```mermaid
 flowchart LR
     A["Saved rules"] --> B["Django filter"] --> C["Sort and limit"] --> D["Matching records"]
 ```
 
-![The rule editor and matching books at phone width](docs/images/mobile.png)
+![The rule editor and matching books at phone width](https://raw.githubusercontent.com/ArchiveBox/django-smart-folders/main/docs/images/mobile.png)
 
 [Django Q objects](https://docs.djangoproject.com/en/5.2/topics/db/queries/#complex-lookups-with-q-objects) · [django-rules-engine](https://github.com/ArchiveBox/django-rules-engine) · [django-record-picker](https://github.com/ArchiveBox/django-record-picker) · [django-abx-search](https://github.com/ArchiveBox/django-abx-search)
 
@@ -96,21 +96,21 @@ flowchart LR
 
 ### `rules/`
 
-[SmartFolderAdminMixin](django_smart_folders/admin.py) registers this route under the folder
+[SmartFolderAdminMixin](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/admin.py) registers this route under the folder
 admin. Use the URL name `admin:<app_label>_<model_name>_rules` with your app and model names.
 GET with `folder_id` loads the saved rules and field choices. POST the draft as JSON text in
 `rules` with a CSRF token to preview it. Include `folder_id` when editing an existing folder.
 
 ### `window.SmartFolderPreview`
 
-Set `data-rules-url` on the [form](tests/templates/books.html) to the route above. Call
+Set `data-rules-url` on the [form](https://github.com/ArchiveBox/django-smart-folders/blob/main/tests/templates/books.html) to the route above. Call
 `window.SmartFolderPreview(form, matches, editor)` with the results element and the rule editor.
-Call the returned function when the draft changes. The [preview](django_smart_folders/static/django_smart_folders/preview.js)
+Call the returned function when the draft changes. The [preview](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/static/django_smart_folders/preview.js)
 reads the form’s `rules` input, cancels an older request and replaces the displayed matches.
 
 ### `SmartFolderAdminMixin`
 
-[`from django_smart_folders.admin import SmartFolderAdminMixin`](django_smart_folders/admin.py#L71)
+[`from django_smart_folders.admin import SmartFolderAdminMixin`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/admin.py#L71)
 
 Add this mixin to your folder admin to expose the `rules/` endpoint. Register the record model in the same admin site.
 
@@ -120,7 +120,7 @@ see. It returns up to six matches without saving the draft. Pass the returned `n
 
 ### `SmartFolderMixin`
 
-[`from django_smart_folders.models import SmartFolderMixin`](django_smart_folders/models.py#L26)
+[`from django_smart_folders.models import SmartFolderMixin`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/models.py#L26)
 
 Add this mixin to a folder model with a nullable `rules` JSON field and a `parent` relation with
 `related_name="children"`. Set `rule_query` to the dotted path of your [`RuleQuery`](#rulequery) subclass.
@@ -131,7 +131,7 @@ record assignments.
 
 ### `RuleQuery`
 
-[`from django_smart_folders.models import RuleQuery`](django_smart_folders/models.py#L71)
+[`from django_smart_folders.models import RuleQuery`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/models.py#L71)
 
 Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose searchable fields.
 
