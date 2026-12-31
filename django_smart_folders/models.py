@@ -8,7 +8,7 @@ from django.db import models
 from django.db.models import F, Q, Value
 from django.db.models.functions import MD5, Cast, Concat
 from django.utils.module_loading import import_string
-from django_abx_search.language import literal_pattern
+from django_abx_search.language import Term, literal_pattern
 from django_record_picker.models import TreeMixin
 
 CHILDREN_RULES = {"field": "folder", "lookup": "in_children", "value": "self"}
@@ -251,6 +251,8 @@ class RuleQuery(django_rules_engine.RuleQuery):
         by_id = {folder.pk: folder for folder in self.folders.values()}
         candidates = self.public_folders(by_id.values()) if public else by_id.values()
         pattern = literal_pattern(value)
+        if isinstance(value, Term):
+            value = value.value
         result = Q(pk__in=[])
         for folder in candidates:
             # An ancestor in a breadcrumb is not an extra match. A parent's

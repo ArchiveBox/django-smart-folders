@@ -6,6 +6,7 @@ import pytest
 from catalog.models import Book, BookQuery, Folder, load_books
 from django.core.exceptions import ValidationError
 from django.urls import reverse
+from django_abx_search.language import parse
 from playwright.sync_api import expect, sync_playwright
 
 from django_smart_folders.admin import _preview_page
@@ -23,6 +24,15 @@ def catalog(db):
     austen = Folder.objects.create(name="Jane Austen", rules=author("Jane Austen"), parent=classics)
     Folder.objects.create(name="Charles Dickens", rules=author("Charles Dickens"), parent=classics)
     return austen
+
+
+def test_anchored_folder_names_and_paths(catalog):
+    query = BookQuery()
+    for operand in ('^"Jane Austen"$', '^"Jane "', "Austen$", '^"Classics / Jane Austen"$'):
+        term = parse(f"folder:{operand}", operators={"folder"})
+        assert set(Book.objects.filter(query.named_folders(term, ()))) == set(Book.objects.filter(author="Jane Austen"))
+    partial = parse("folder:^Jane$", operators={"folder"})
+    assert not Book.objects.filter(query.named_folders(partial, ())).exists()
 
 
 def test_parent_union_and_live_changes(catalog):
