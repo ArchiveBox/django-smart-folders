@@ -129,17 +129,31 @@ GET with `folder_id` loads the saved rules and field choices. POST the draft as 
 Set `data-rules-url` on the [form](https://github.com/ArchiveBox/django-smart-folders/blob/main/tests/templates/books.html) to the route above. Call
 `window.SmartFolderPreview(form, matches, editor)` with the results element and the rule editor.
 Call the returned function when the draft changes. The [preview](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/static/django_smart_folders/preview.js)
-reads the form’s `rules` input, cancels an older request and replaces the displayed matches. For a long search, **Continue preview** resumes where the previous request stopped.
+reads the form’s `rules` input, cancels an older request and replaces the displayed matches. For a long
+search, **Continue preview** resumes where the previous request stopped.
 
 ### `SmartFolderAdminMixin`
 
 [`from django_smart_folders.admin import SmartFolderAdminMixin`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/admin.py#L71)
 
-Add this mixin to the folder admin to expose the `rules/` endpoint. Register the record model in the same admin site.
+Add this mixin to the folder admin to expose the `rules/` endpoint. Register the record model in the same
+admin site.
 
 The editor uses GET to read field choices and POST to preview a draft against records the user may
 see. It returns up to six matches without saving the draft. Pass the returned `next` token as
 `after` to continue.
+
+#### `SmartFolderAdminMixin.preview_queryset`
+
+Choose records the current user may preview. By default, the record admin supplies its filtered queryset.
+
+`preview_queryset(request, record_admin, using)`
+
+#### `SmartFolderAdminMixin.preview_row`
+
+Return the preview data for one record. Override this method to add fields beyond its ID and display name.
+
+`preview_row(obj)`
 
 ### `SmartFolderMixin`
 
@@ -152,18 +166,72 @@ The form saves filters in `rules`. Django checks the folder tree and references 
 validation. Call `full_clean()` before saving outside a form. A folder with `rules=None` uses direct
 record assignments.
 
+#### `SmartFolderMixin.clean`
+
+Validate the folder tree and saved rules. Call `full_clean()` before saving a folder outside a Django form.
+
+`clean()`
+
+#### `SmartFolderMixin.is_smart`
+
+True when the folder has a saved filter.
+
+#### `SmartFolderMixin.is_container`
+
+True when the folder uses `CHILDREN_RULES` to combine its children. It may also specify a sort order or limit.
+
 ### `RuleQuery`
 
 [`from django_smart_folders.models import RuleQuery`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/models.py#L71)
 
-Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose searchable fields.
+Subclass this for a record model with a [`folder`](#rulequeryfolder) foreign key. Set `model` and `field_names` to choose
+searchable fields.
 
 Create an instance when a user opens a folder. Pass `folder(folder_id)` to `filter()` and unpack
 `ordering(folder)` into `order_by()`. The instance caches conditions for referenced folders, so
 create a fresh one after editing rules.
 
-- **Search text** · Override `search_predicate(scope, query, stack)` to combine text search with the saved field rules.
-- **Bulk changes** · `freeze_limits=True` keeps a limited folder from pulling in more records as the selected ones move out.
-- **Folder links** · `BookQuery().named_folders("Classics / Jane Austen", ())` builds a condition for `Book.objects.filter()`.
+- **Search text** · Override `search_predicate(scope, query, stack)` to combine text search with the saved
+  field rules.
+- **Bulk changes** · `freeze_limits=True` keeps a limited folder from pulling in more records as the selected
+  ones move out.
+- **Folder links** · `BookQuery().named_folders("Classics / Jane Austen", ())` builds a condition for
+  `Book.objects.filter()`.
 
 `RuleQuery(folders=None, *, validate=False, freeze_limits=False, scope=None)`
+
+#### `RuleQuery.schema`
+
+List the fields and comparisons available to the rule editor, including folder membership.
+The editor can request a schema before a compiler exists. Cache
+only field descriptions, never an instance or its visible records.
+
+`schema()`
+
+#### `RuleQuery.ordering`
+
+Return arguments for `order_by()` using the saved sort and a primary key to break ties. Use `?` for a repeatable shuffle.
+
+`ordering(folder)`
+
+#### `RuleQuery.folder`
+
+Return a Django `Q` condition for records in a folder, including its saved limit. Missing folders match no records.
+
+`folder(folder_id, stack=())`
+
+#### `RuleQuery.compile`
+
+Validate a rule or group of rules and return a Django `Q` condition. Use this to try a filter before saving a folder.
+A viewer can be the only condition on a new folder. Never interpret
+a missing viewer or an empty draft as a match for the whole library.
+
+`compile(rules, stack=(), **context)`
+
+#### `RuleQuery.search_predicate`
+
+Override this method to support free-text rules. Return a Django `Q` condition that applies the search within `scope`.
+A free-text expression needs the application's own search semantics.
+Reject unconfigured queries rather than broadening a saved selection.
+
+`search_predicate(scope, query, stack) -> Q | bool`

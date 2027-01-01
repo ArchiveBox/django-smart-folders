@@ -25,15 +25,15 @@ NEGATIVE_LOOKUPS = {**django_rules_engine.NEGATIVE_LOOKUPS, "not_in_folder": "in
 
 class SmartFolderMixin(TreeMixin):
     """Add this mixin to a folder model with a nullable `rules` JSON field and a `parent` relation with
-    `related_name="children"`. Set `rule_query` to the dotted path of your `RuleQuery` subclass.
+    `related_name="children"`. Set `rule_query` to the dotted path of the `RuleQuery` subclass.
 
-    Your form saves filters in `rules`. Django checks the folder tree and references during model
+    The form saves filters in `rules`. Django checks the folder tree and references during model
     validation. Call `full_clean()` before saving outside a form. A folder with `rules=None` uses direct
     record assignments.
     """
 
     def clean(self):
-        # Validate the folder tree and saved rules. Call `full_clean()` before saving a folder outside a Django form.
+        """Validate the folder tree and saved rules. Call `full_clean()` before saving a folder outside a Django form."""
         super().clean()
         if self.has_cycle():
             raise ValidationError({"parent": "Folders cannot contain a cycle."})
@@ -56,12 +56,12 @@ class SmartFolderMixin(TreeMixin):
 
     @property
     def is_smart(self):
-        # True when the folder has a saved filter.
+        """True when the folder has a saved filter."""
         return self.rules is not None
 
     @property
     def is_container(self):
-        # True when the folder uses `CHILDREN_RULES` to combine its children. It may also specify a sort order or limit.
+        """True when the folder uses `CHILDREN_RULES` to combine its children. It may also specify a sort order or limit."""
         return (
             self.rules is not None
             and {key: value for key, value in self.rules.items() if key not in {"limit", "sort", "viewer"}} == CHILDREN_RULES
@@ -69,11 +69,19 @@ class SmartFolderMixin(TreeMixin):
 
 
 class RuleQuery(django_rules_engine.RuleQuery):
-    """Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose searchable fields.
+    """Subclass this for a record model with a `folder` foreign key. Set `model` and `field_names` to choose
+    searchable fields.
 
     Create an instance when a user opens a folder. Pass `folder(folder_id)` to `filter()` and unpack
     `ordering(folder)` into `order_by()`. The instance caches conditions for referenced folders, so
     create a fresh one after editing rules.
+
+    - **Search text** · Override `search_predicate(scope, query, stack)` to combine text search with the saved
+      field rules.
+    - **Bulk changes** · `freeze_limits=True` keeps a limited folder from pulling in more records as the selected
+      ones move out.
+    - **Folder links** · `BookQuery().named_folders("Classics / Jane Austen", ())` builds a condition for
+      `Book.objects.filter()`.
     """
 
     field_names = ()
@@ -89,9 +97,10 @@ class RuleQuery(django_rules_engine.RuleQuery):
     @classmethod
     @lru_cache
     def schema(cls):
-        # List the fields and comparisons available to the rule editor, including folder membership.
-        # The editor can request a schema before a compiler exists. Cache
-        # only field descriptions, never an instance or its visible records.
+        """List the fields and comparisons available to the rule editor, including folder membership.
+        The editor can request a schema before a compiler exists. Cache
+        only field descriptions, never an instance or its visible records.
+        """
         return [
             {
                 "name": "folder",
@@ -165,7 +174,7 @@ class RuleQuery(django_rules_engine.RuleQuery):
 
     @classmethod
     def ordering(cls, folder):
-        # Return arguments for `order_by()` using the saved sort and a primary key to break ties. Use `?` for a repeatable shuffle.
+        """Return arguments for `order_by()` using the saved sort and a primary key to break ties. Use `?` for a repeatable shuffle."""
         sort = (folder.rules or {}).get("sort", cls.default_sort or cls.model._meta.pk.name)
         if sort == "?":
             # Stable shuffle: pagination, exports and bulk moves see the same set.
@@ -221,7 +230,7 @@ class RuleQuery(django_rules_engine.RuleQuery):
         return Q(pk__in=matches.filter(cutoff).order_by().values("pk"))
 
     def folder(self, folder_id, stack=()):
-        # Return a Django `Q` condition for records in a folder, including its saved limit. Missing folders match no records.
+        """Return a Django `Q` condition for records in a folder, including its saved limit. Missing folders match no records."""
         key = str(folder_id)
         if len(stack) > 64:
             raise ValidationError("Use at most 64 levels of folder references.")
@@ -266,9 +275,10 @@ class RuleQuery(django_rules_engine.RuleQuery):
         return result
 
     def compile(self, rules, stack=(), **context):
-        # Validate a rule or group of rules and return a Django `Q` condition. Use this to try a filter before saving a folder.
-        # A viewer can be the only condition on a new folder. Never interpret
-        # a missing viewer or an empty draft as a match for the whole library.
+        """Validate a rule or group of rules and return a Django `Q` condition. Use this to try a filter before saving a folder.
+        A viewer can be the only condition on a new folder. Never interpret
+        a missing viewer or an empty draft as a match for the whole library.
+        """
         if self.viewer_only(rules):
             if viewer_query := self.viewer_query(rules):
                 return super().compile({"query": viewer_query}, stack=stack, **context)
@@ -281,9 +291,10 @@ class RuleQuery(django_rules_engine.RuleQuery):
         return ()
 
     def search_predicate(self, scope, query, stack) -> Q | bool:
-        # Override this method to support free-text rules. Return a Django `Q` condition that applies the search within `scope`.
-        # A free-text expression needs the application's own search semantics.
-        # Reject unconfigured queries rather than broadening a saved selection.
+        """Override this method to support free-text rules. Return a Django `Q` condition that applies the search within `scope`.
+        A free-text expression needs the application's own search semantics.
+        Reject unconfigured queries rather than broadening a saved selection.
+        """
         raise ValidationError("Choose a supported model field and comparison.")
 
     @classmethod
