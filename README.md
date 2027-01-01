@@ -136,15 +136,22 @@ search, **Continue preview** resumes where the previous request stopped.
 
 [`from django_smart_folders.admin import SmartFolderAdminMixin`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/admin.py#L71)
 
-```text
+```python
 class SmartFolderAdminMixin:
     def get_urls(self): ...
+
     def search_rule_related(self, queryset, query, fields): ...
+
     def rule_related_label(self, obj, fields): ...
+
     def rule_context(self, current): ...
+
     def preview_queryset(self, request, record_admin, using): ...
+
     def preview_row(self, obj): ...
+
     def rule_schema(self, request): ...
+
     def preview_rules(self, request): ...
 ```
 
@@ -157,9 +164,17 @@ see. It returns up to six matches without saving the draft. Pass the returned `n
 
 #### `SmartFolderAdminMixin.preview_queryset`
 
+```python
+def preview_queryset(self, request, record_admin, using): ...
+```
+
 Choose records the current user may preview. By default, the record admin supplies its filtered queryset.
 
 #### `SmartFolderAdminMixin.preview_row`
+
+```python
+def preview_row(self, obj): ...
+```
 
 Return the preview data for one record. Override this method to add fields beyond its ID and display name.
 
@@ -167,11 +182,13 @@ Return the preview data for one record. Override this method to add fields beyon
 
 [`from django_smart_folders.models import SmartFolderMixin`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/models.py#L26)
 
-```text
+```python
 class SmartFolderMixin(TreeMixin):
     def clean(self): ...
+
     @property
     def is_smart(self): ...
+
     @property
     def is_container(self): ...
 ```
@@ -185,13 +202,27 @@ record assignments.
 
 #### `SmartFolderMixin.clean`
 
+```python
+def clean(self): ...
+```
+
 Validate the folder tree and saved rules. Call `full_clean()` before saving a folder outside a Django form.
 
 #### `SmartFolderMixin.is_smart`
 
+```python
+@property
+def is_smart(self): ...
+```
+
 True when the folder has a saved filter.
 
 #### `SmartFolderMixin.is_container`
+
+```python
+@property
+def is_container(self): ...
+```
 
 True when the folder uses `CHILDREN_RULES` to combine its children. It may also specify a sort order or limit.
 
@@ -199,36 +230,54 @@ True when the folder uses `CHILDREN_RULES` to combine its children. It may also 
 
 [`from django_smart_folders.models import RuleQuery`](https://github.com/ArchiveBox/django-smart-folders/blob/main/django_smart_folders/models.py#L71)
 
-```text
+```python
 class RuleQuery(django_rules_engine.RuleQuery):
     @classmethod
     def model_fields(cls): ...
+
     @classmethod
     def schema(cls): ...
+
     @staticmethod
     def viewer_only(rules): ...
+
     @classmethod
     def viewer_query(cls, rules, viewer=None): ...
+
     @classmethod
     def filter_viewer(cls, queryset, rules, viewer=None): ...
+
     def __init__(self, folders=None, *, validate=False, freeze_limits=False, scope=None): ...
+
     @cached_property
     def folders(self): ...
+
     @cached_property
     def children(self): ...
+
     @classmethod
     def sort_fields(cls): ...
+
     @classmethod
     def ordering(cls, folder): ...
+
     def limit(self, folder, query): ...
+
     def folder(self, folder_id, stack=()): ...
+
     def named_folders(self, value, stack, *, public=False): ...
+
     def compile(self, rules, stack=(), **context): ...
+
     def public_folders(self, folders) -> Iterable: ...
+
     def search_predicate(self, scope, query, stack) -> Q | bool: ...
+
     @classmethod
     def filter_query(cls, queryset, query) -> models.QuerySet | None: ...
+
     def compile_node(self, node, build, depth, *, stack=(), **context): ...
+
     def compile_field(self, name, lookup, value, *, stack=()): ...
 ```
 
@@ -248,25 +297,47 @@ create a fresh one after editing rules.
 
 #### `RuleQuery.schema`
 
+```python
+@classmethod
+def schema(cls): ...
+```
+
 List the fields and comparisons available to the rule editor, including folder membership.
 The editor can request a schema before a compiler exists. Cache
 only field descriptions, never an instance or its visible records.
 
 #### `RuleQuery.ordering`
 
+```python
+@classmethod
+def ordering(cls, folder): ...
+```
+
 Return arguments for `order_by()` using the saved sort and a primary key to break ties. Use `?` for a repeatable shuffle.
 
 #### `RuleQuery.folder`
 
+```python
+def folder(self, folder_id, stack=()): ...
+```
+
 Return a Django `Q` condition for records in a folder, including its saved limit. Missing folders match no records.
 
 #### `RuleQuery.compile`
+
+```python
+def compile(self, rules, stack=(), **context): ...
+```
 
 Validate a rule or group of rules and return a Django `Q` condition. Use this to try a filter before saving a folder.
 A viewer can be the only condition on a new folder. Never interpret
 a missing viewer or an empty draft as a match for the whole library.
 
 #### `RuleQuery.search_predicate`
+
+```python
+def search_predicate(self, scope, query, stack) -> Q | bool: ...
+```
 
 Override this method to support free-text rules. Return a Django `Q` condition that applies the search within `scope`.
 A free-text expression needs the application's own search semantics.
