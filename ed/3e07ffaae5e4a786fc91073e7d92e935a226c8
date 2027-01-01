@@ -1,0 +1,29 @@
+README.md
+  s_f7f091a1158b0b::t_2c305eec69e753 132-133,139-140,146-157,169-182,187-188,194-199,202-237
+django_smart_folders/__init__.py
+  s_f7f091a1158b0b::t_f01a8c257d784f 4,13-14
+.github/workflows/tests.yml
+  s_f7f091a1158b0b::t_db210a54f5d8e5 13-19
+django_smart_folders/models.py
+  s_f7f091a1158b0b::t_f01a8c257d784f 28,30,72-73,78-84
+  s_f7f091a1158b0b::t_09d3e8a75e2c8b 36,59,64,100-103,177,233,278-281,294-297
+django_smart_folders/admin.py
+  s_f7f091a1158b0b::t_09d3e8a75e2c8b 104,108
+  s_f7f091a1158b0b::t_f01a8c257d784f 72-73
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed3e07ffaae5e4a786fc91073e7d92e935a226c8",
+  "prompts": {},
+  "sessions": {
+    "s_f7f091a1158b0b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cfe8-e04a-7a70-9c00-d88fe4c07914",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Nick Sweeting <git@sweeting.me>"
+    }
+  }
+}
